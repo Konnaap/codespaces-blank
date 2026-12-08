@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <title>Lantern Street Showdown</title>
+    <link rel="stylesheet" href="style.css?v=select-roster-3">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="intro">
+        <p class="eyebrow">THE OLD CITY · AFTER DARK</p>
+        <h1>Lantern Street <span>Showdown</span></h1>
+      </header>
+
+      <section class="arena" aria-label="Two-player fighting game">
+        <div class="hud">
+          <div class="player-hud player-one">
+            <div class="health-track" aria-label="Player 1 health">
+              <div id="health-one" class="health-fill"></div>
+            </div>
+            <div class="player-name"><span class="fighter-dot"></span><strong id="fighter-name-one">JACK</strong><span class="player-side">PLAYER 1</span></div>
+          </div>
+          <div class="round-clock">
+            <span class="clock-label">ROUND</span>
+            <strong id="timer" aria-live="polite">100</strong>
+          </div>
+          <div class="player-hud player-two">
+            <div class="health-track" aria-label="Player 2 health">
+              <div id="health-two" class="health-fill"></div>
+            </div>
+            <div class="player-name"><span class="player-side">PLAYER 2</span><strong id="fighter-name-two">MIRA</strong><span class="fighter-dot"></span></div>
+          </div>
+        </div>
+        <canvas id="game" width="1000" height="563" aria-label="Night-time street fight scene"></canvas>
+        <div id="round-message" class="round-message" aria-live="polite"></div>
+        <div class="stage-caption">老街 · LANTERN DISTRICT</div>
+        <section class="controls" aria-label="Game controls">
+          <div class="control-card">
+            <h2><span class="key player-one-key">P1</span> <span id="control-name-one">Jack</span></h2>
+            <p><kbd>A</kbd><kbd>D</kbd> Move <kbd>W</kbd> Jump <kbd>S</kbd> Crouch</p>
+            <p><kbd>E</kbd> Punch <kbd>Q</kbd> Kick <kbd>D</kbd>+<kbd>E</kbd> Special</p>
+          </div>
+          <div class="control-card player-two-controls">
+            <h2><span class="key player-two-key">P2</span> <span id="control-name-two">Mira</span></h2>
+            <p><kbd>J</kbd><kbd>L</kbd> Move <kbd>I</kbd> Jump <kbd>K</kbd> Crouch</p>
+            <p><kbd>U</kbd> Punch <kbd>O</kbd> Kick <kbd>J</kbd>+<kbd>U</kbd> Special</p>
+          </div>
+        </section>
+        <section id="character-select" class="select-screen" role="dialog" aria-modal="true" aria-labelledby="select-title">
+          <div class="select-heading">
+            <p class="eyebrow">CHOOSE YOUR FIGHTER</p>
+            <h2 id="select-title">SELECT <span>YOUR CHAMPION</span></h2>
+            <p id="selection-status" class="selection-status" aria-live="polite"></p>
+          </div>
+          <div id="roster-grid" class="roster-grid"></div>
+          <div class="selection-help">
+            <p><strong>P1</strong> Move <kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd> · Choose <kbd>Q</kbd></p>
+            <p><strong>P2</strong> Move <kbd>J</kbd><kbd>L</kbd> · Switch row <kbd>K</kbd> · Choose <kbd>I</kbd></p>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <span>Land a hit when you’re in range. Specials need a close opening.</span>
+        <button id="restart" type="button">Restart round <kbd>R</kbd></button>
+      </footer>
+    </main>
+    <script src="game.js?v=select-roster-3"></script>
+  </body>
+</html>
